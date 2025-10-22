@@ -6,5 +6,5 @@ class GameRepository(context: Context) {
     private val local = LocalDataSource(context)
     val prefs = PrefsManager(context)
 
-    fun getQuestions(): List<QuestionJson> = local.loadQuestions()
+    fun getQuestions(): List<QuestionJson> = local.loadQuestionsWithOrgJson()
 }

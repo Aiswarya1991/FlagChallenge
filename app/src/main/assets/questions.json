@@ -1,1 +1,334 @@
-{"\ufeff{\n  {\n       \"questions\": [\n           {\n               \"answer_id\": 160,\n               \"countries\": [\n                   {\n                       \"country_name\": \"Bosnia and Herzegovina\",\n                       \"id\": 29\n                   },\n                   {\n                       \"country_name\": \"Mauritania\",\n                       \"id\": 142\n                   },\n                   {\n                       \"country_name\": \"Chile\",\n                       \"id\": 45\n                   },\n                   {\n                       \"country_name\": \"New Zealand\",\n                       \"id\": 160\n                   }\n               ],\n               \"country_code\": \"NZ\"\n           },\n           {\n               \"answer_id\": 13,\n               \"countries\": [\n                   {\n                       \"country_name\": \"Aruba\",\n                       \"id\": 13\n                   },\n                   {\n                       \"country_name\": \"Serbia\",\n                       \"id\": 184\n                   },\n                   {\n                       \"country_name\": \"Montenegro\",\n                       \"id\": 150\n                   },\n                   {\n                       \"country_name\": \"Moldova\",\n                       \"id\": 147\n                   }\n               ],\n               \"country_code\": \"AW\"\n           },\n           {\n               \"answer_id\": 66,\n               \"countries\": [\n                   {\n                       \"country_name\": \"Kenya\",\n                       \"id\": 117\n                   },\n                   {\n                       \"country_name\": \"Montenegro\",\n                       \"id\": 150\n                   },\n                   {\n                       \"country_name\": \"Ecuador\",\n                       \"id\": 66\n                   },\n                   {\n                       \"country_name\": \"Bhutan\",\n                       \"id\": 26\n                   }\n               ],\n               \"country_code\": \"EC\"\n           },\n           {\n               \"answer_id\": 174,\n               \"countries\": [\n                   {\n                       \"country_name\": \"Niue\",\n                       \"id\": 164\n                   },\n                   {\n                       \"country_name\": \"Paraguay\",\n                       \"id\": 174\n                   },\n                   {\n                       \"country_name\": \"Tuvalu\",\n                       \"id\": 232\n                   },\n                   {\n                       \"country_name\": \"Indonesia\",\n                       \"id\": 105\n                   }\n               ],\n               \"country_code\": \"PY\"\n           },\n           {\n               \"answer_id\": 122,\n               \"countries\": [\n                   {\n                       \"country_name\": \"Kyrgyzstan\",\n                       \"id\": 122\n                   },\n                   {\n                       \"country_name\": \"Zimbabwe\",\n                       \"id\": 250\n                   },\n                   {\n                       \"country_name\": \"Saint Lucia\",\n                       \"id\": 190\n                   },\n                   {\n                       \"country_name\": \"Ireland\",\n                       \"id\": 108\n                   }\n               ],\n               \"country_code\": \"KG\"\n           },\n           {\n               \"answer_id\": 192,\n               \"countries\": [\n                   {\n                       \"country_name\": \"Saint Pierre and Miquelon\",\n                       \"id\": 192\n                   },\n                   {\n                       \"country_name\": \"Namibia\",\n                       \"id\": 155\n                   },\n                   {\n                       \"country_name\": \"Greece\",\n                       \"id\": 87\n                   },\n                   {\n                       \"country_name\": \"Anguilla\",\n                       \"id\": 8\n                   }\n               ],\n               \"country_code\": \"PM\"\n           },\n           {\n               \"answer_id\": 113,\n               \"countries\": [\n                   {\n                       \"country_name\": \"Belarus\",\n                       \"id\": 21\n                   },\n                   {\n                       \"country_name\": \"Falkland Islands\",\n                       \"id\": 73\n                   },\n                   {\n                       \"country_name\": \"Japan\",\n                       \"id\": 113\n                   },\n                   {\n                       \"country_name\": \"Iraq\",\n                       \"id\": 107\n                   }\n               ],\n               \"country_code\": \"JP\"\n           },\n           {\n               \"answer_id\": 230,\n               \"countries\": [\n                   {\n                       \"country_name\": \"Barbados\",\n                       \"id\": 20\n                   },\n                   {\n                       \"country_name\": \"Italy\",\n                       \"id\": 111\n                   },\n                   {\n                       \"country_name\": \"Turkmenistan\",\n                       \"id\": 230\n                   },\n                   {\n                       \"country_name\": \"Cocos Island\",\n                       \"id\": 48\n                   }\n               ],\n               \"country_code\": \"TM\"\n           },\n           {\n               \"answer_id\": 81,\n               \"countries\": [\n                   {\n                       \"country_name\": \"Maldives\",\n                       \"id\": 137\n                   },\n                   {\n                       \"country_name\": \"Aruba\",\n                       \"id\": 13\n                   },\n                   {\n                       \"country_name\": \"Monaco\",\n                       \"id\": 148\n                   },\n                   {\n                       \"country_name\": \"Gabon\",\n                       \"id\": 81\n                   }\n               ],\n               \"country_code\": \"GA\"\n           },\n           {\n               \"answer_id\": 141,\n               \"countries\": [\n                   {\n                       \"country_name\": \"Martinique\",\n                       \"id\": 141\n                   },\n                   {\n                       \"country_name\": \"Montenegro\",\n                       \"id\": 150\n                   },\n                   {\n                       \"country_name\": \"Barbados\",\n                       \"id\": 20\n                   },\n                   {\n                       \"country_name\": \"Monaco\",\n                       \"id\": 148\n                   }\n               ],\n               \"country_code\": \"MQ\"\n           },\n           {\n               \"answer_id\": 23,\n               \"countries\": [\n                   {\n                       \"country_name\": \"Germany\",\n                       \"id\": 84\n                   },\n                   {\n                       \"country_name\": \"Dominica\",\n                       \"id\": 63\n                   },\n                   {\n                       \"country_name\": \"Belize\",\n                       \"id\": 23\n                   },\n                   {\n                       \"country_name\": \"Tuvalu\",\n                       \"id\": 232\n                   }\n               ],\n               \"country_code\": \"BZ\"\n           },\n           {\n               \"answer_id\": 60,\n               \"countries\": [\n                   {\n                       \"country_name\": \"Falkland Islands\",\n                       \"id\": 73\n                   },\n                   {\n                       \"country_name\": \"Czech Republic\",\n                       \"id\": 60\n                   },\n                   {\n                       \"country_name\": \"Mauritania\",\n                       \"id\": 142\n                   },\n                   {\n                       \"country_name\": \"British Indian Ocean Territory\",\n                       \"id\": 33\n                   }\n               ],\n               \"country_code\": \"CZ\"\n           },\n           {\n               \"answer_id\": 235,\n               \"countries\": [\n                   {\n                       \"country_name\": \"United Arab Emirates\",\n                       \"id\": 235\n                   },\n                   {\n                       \"country_name\": \"United Arab Emirates\",\n                       \"id\": 235\n                   },\n                   {\n                       \"country_name\": \"Macedonia\",\n                       \"id\": 133\n                   },\n                   {\n                       \"country_name\": \"Guernsey\",\n                       \"id\": 93\n                   }\n               ],\n               \"country_code\": \"AE\"\n           },\n           {\n               \"answer_id\": 114,\n               \"countries\": [\n                   {\n                       \"country_name\": \"Turks and Caicos Islands\",\n                       \"id\": 231\n                   },\n                   {\n                       \"country_name\": \"Myanmar\",\n                       \"id\": 154\n                   },\n                   {\n                       \"country_name\": \"Jersey\",\n                       \"id\": 114\n                   },\n                   {\n                       \"country_name\": \"Ethiopia\",\n                       \"id\": 72\n                   }\n               ],\n               \"country_code\": \"JE\"\n           },\n           {\n               \"answer_id\": 126,\n               \"countries\": [\n                   {\n                       \"country_name\": \"Malawi\",\n                       \"id\": 135\n                   },\n                   {\n                       \"country_name\": \"Trinidad and Tobago\",\n                       \"id\": 227\n                   },\n                   {\n                       \"country_name\": \"Nepal\",\n                       \"id\": 157\n                   },\n                   {\n                       \"country_name\": \"Lesotho\",\n                       \"id\": 126\n                   }\n               ],\n               \"country_code\": \"LS\"\n           }\n       ]\n   }\n}": null}
+{
+  "questions": [
+    {
+      "answer_id": 160,
+      "countries": [
+        {
+          "country_name": "Bosnia and Herzegovina",
+          "id": 29
+        },
+        {
+          "country_name": "Mauritania",
+          "id": 142
+        },
+        {
+          "country_name": "Chile",
+          "id": 45
+        },
+        {
+          "country_name": "New Zealand",
+          "id": 160
+        }
+      ],
+      "country_code": "NZ"
+    },
+    {
+      "answer_id": 13,
+      "countries": [
+        {
+          "country_name": "Aruba",
+          "id": 13
+        },
+        {
+          "country_name": "Serbia",
+          "id": 184
+        },
+        {
+          "country_name": "Montenegro",
+          "id": 150
+        },
+        {
+          "country_name": "Moldova",
+          "id": 147
+        }
+      ],
+      "country_code": "AW"
+    },
+    {
+      "answer_id": 66,
+      "countries": [
+        {
+          "country_name": "Kenya",
+          "id": 117
+        },
+        {
+          "country_name": "Montenegro",
+          "id": 150
+        },
+        {
+          "country_name": "Ecuador",
+          "id": 66
+        },
+        {
+          "country_name": "Bhutan",
+          "id": 26
+        }
+      ],
+      "country_code": "EC"
+    },
+    {
+      "answer_id": 174,
+      "countries": [
+        {
+          "country_name": "Niue",
+          "id": 164
+        },
+        {
+          "country_name": "Paraguay",
+          "id": 174
+        },
+        {
+          "country_name": "Tuvalu",
+          "id": 232
+        },
+        {
+          "country_name": "Indonesia",
+          "id": 105
+        }
+      ],
+      "country_code": "PY"
+    },
+    {
+      "answer_id": 122,
+      "countries": [
+        {
+          "country_name": "Kyrgyzstan",
+          "id": 122
+        },
+        {
+          "country_name": "Zimbabwe",
+          "id": 250
+        },
+        {
+          "country_name": "Saint Lucia",
+          "id": 190
+        },
+        {
+          "country_name": "Ireland",
+          "id": 108
+        }
+      ],
+      "country_code": "KG"
+    },
+    {
+      "answer_id": 192,
+      "countries": [
+        {
+          "country_name": "Saint Pierre and Miquelon",
+          "id": 192
+        },
+        {
+          "country_name": "Namibia",
+          "id": 155
+        },
+        {
+          "country_name": "Greece",
+          "id": 87
+        },
+        {
+          "country_name": "Anguilla",
+          "id": 8
+        }
+      ],
+      "country_code": "PM"
+    },
+    {
+      "answer_id": 113,
+      "countries": [
+        {
+          "country_name": "Belarus",
+          "id": 21
+        },
+        {
+          "country_name": "Falkland Islands",
+          "id": 73
+        },
+        {
+          "country_name": "Japan",
+          "id": 113
+        },
+        {
+          "country_name": "Iraq",
+          "id": 107
+        }
+      ],
+      "country_code": "JP"
+    },
+    {
+      "answer_id": 230,
+      "countries": [
+        {
+          "country_name": "Barbados",
+          "id": 20
+        },
+        {
+          "country_name": "Italy",
+          "id": 111
+        },
+        {
+          "country_name": "Turkmenistan",
+          "id": 230
+        },
+        {
+          "country_name": "Cocos Island",
+          "id": 48
+        }
+      ],
+      "country_code": "TM"
+    },
+    {
+      "answer_id": 81,
+      "countries": [
+        {
+          "country_name": "Maldives",
+          "id": 137
+        },
+        {
+          "country_name": "Aruba",
+          "id": 13
+        },
+        {
+          "country_name": "Monaco",
+          "id": 148
+        },
+        {
+          "country_name": "Gabon",
+          "id": 81
+        }
+      ],
+      "country_code": "GA"
+    },
+    {
+      "answer_id": 141,
+      "countries": [
+        {
+          "country_name": "Martinique",
+          "id": 141
+        },
+        {
+          "country_name": "Montenegro",
+          "id": 150
+        },
+        {
+          "country_name": "Barbados",
+          "id": 20
+        },
+        {
+          "country_name": "Monaco",
+          "id": 148
+        }
+      ],
+      "country_code": "MQ"
+    },
+    {
+      "answer_id": 23,
+      "countries": [
+        {
+          "country_name": "Germany",
+          "id": 84
+        },
+        {
+          "country_name": "Dominica",
+          "id": 63
+        },
+        {
+          "country_name": "Belize",
+          "id": 23
+        },
+        {
+          "country_name": "Tuvalu",
+          "id": 232
+        }
+      ],
+      "country_code": "BZ"
+    },
+    {
+      "answer_id": 60,
+      "countries": [
+        {
+          "country_name": "Falkland Islands",
+          "id": 73
+        },
+        {
+          "country_name": "Czech Republic",
+          "id": 60
+        },
+        {
+          "country_name": "Mauritania",
+          "id": 142
+        },
+        {
+          "country_name": "British Indian Ocean Territory",
+          "id": 33
+        }
+      ],
+      "country_code": "CZ"
+    },
+    {
+      "answer_id": 235,
+      "countries": [
+        {
+          "country_name": "United Arab Emirates",
+          "id": 235
+        },
+        {
+          "country_name": "United Arab Emirates",
+          "id": 235
+        },
+        {
+          "country_name": "Macedonia",
+          "id": 133
+        },
+        {
+          "country_name": "Guernsey",
+          "id": 93
+        }
+      ],
+      "country_code": "AE"
+    },
+    {
+      "answer_id": 114,
+      "countries": [
+        {
+          "country_name": "Turks and Caicos Islands",
+          "id": 231
+        },
+        {
+          "country_name": "Myanmar",
+          "id": 154
+        },
+        {
+          "country_name": "Jersey",
+          "id": 114
+        },
+        {
+          "country_name": "Ethiopia",
+          "id": 72
+        }
+      ],
+      "country_code": "JE"
+    },
+    {
+      "answer_id": 126,
+      "countries": [
+        {
+          "country_name": "Malawi",
+          "id": 135
+        },
+        {
+          "country_name": "Trinidad and Tobago",
+          "id": 227
+        },
+        {
+          "country_name": "Nepal",
+          "id": 157
+        },
+        {
+          "country_name": "Lesotho",
+          "id": 126
+        }
+      ],
+      "country_code": "LS"
+    }
+  ]
+}

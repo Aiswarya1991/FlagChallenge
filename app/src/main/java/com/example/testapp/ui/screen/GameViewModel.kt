@@ -11,6 +11,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlin.math.max
 
@@ -20,14 +21,14 @@ sealed class UiState {
     data class PreStart(val remainingSec: Int) : UiState()
     data class Question(val index: Int, val remainingSec: Int) : UiState()
     data class Interval(val nextIndex: Int, val remainingSec: Int) : UiState()
-    data class RevealAnswer(val index: Int, val correctId: Int, val selectedId: Int?) : UiState()
     data class GameOver(val score: Int, val total: Int) : UiState()
 }
 
 class GameViewModel(application: Application) : AndroidViewModel(application) {
     private val repo = GameRepository(application.applicationContext)
     private val prefs = repo.prefs
-
+    private var _score = MutableStateFlow(0)
+    val score: StateFlow<Int> = _score
     companion object {
         const val PRESTART_SECONDS = 20
         const val QUESTION_SECONDS = 30
@@ -41,6 +42,8 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     private val _uiState = MutableStateFlow<UiState>(UiState.Idle)
     val uiState: StateFlow<UiState> = _uiState
 
+    private val _mark = MutableStateFlow(0)
+    val mark = _mark.asStateFlow()
     private var timerJob: Job? = null
 
     init {
@@ -100,7 +103,23 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             }
         }
     }
+    fun selectAnswerAndNext(questionIndex: Int, selectedId: Int) {
+        viewModelScope.launch {
+            prefs.saveAnswerFor(questionIndex, selectedId)
+            val correctId = _questions.value[questionIndex].answer_id
+            if (selectedId == correctId) {
+                _score.value += 1
+            }
 
+            // Move to next question or show game over
+            val nextIndex = questionIndex + 1
+            if (nextIndex >= _questions.value.size) {
+                _uiState.value = UiState.GameOver(_score.value, _questions.value.size)
+            } else {
+                _uiState.value = UiState.Question(nextIndex, QUESTION_SECONDS)
+            }
+        }
+    }
     private fun startPrestart(initial: Int) {
         timerJob?.cancel()
         _uiState.value = UiState.PreStart(initial)
@@ -152,13 +171,13 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 if (rem == 0) {
                     // reveal correct/wrong then interval—first compute selected
                     val sel = prefs.readAnswerFor(index)
-                    val correct = _questions.value[index].answer_id
-                    _uiState.value = UiState.RevealAnswer(index, correct, sel)
-                    delay(2000) // reveal for 2 seconds
+//                    val correct = _questions.value[index].answer_id
+//                    _uiState.value = UiState.RevealAnswer(index, correct, sel)
+//                    delay(2000) // reveal for 2 seconds
                     startInterval(index + 1, INTERVAL_SECONDS)
                     break
                 }
-                delay(1000)
+                delay(500)
                 rem--
             }
         }
@@ -180,7 +199,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                     startQuestion(nextIndex, QUESTION_SECONDS)
                     break
                 }
-                delay(1000)
+                delay(10)
                 rem--
             }
         }
