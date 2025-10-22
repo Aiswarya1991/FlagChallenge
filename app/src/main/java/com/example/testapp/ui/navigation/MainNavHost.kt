@@ -69,8 +69,8 @@ fun TimeSetterScreen(
     var hoursStr by remember { mutableStateOf("0") }
     var minutesStr by remember { mutableStateOf("0") }
     var secondsStr by remember { mutableStateOf("0") }
-
     val orange = Color(0xFFE86C3A)
+
 
     Box(
         modifier = Modifier
@@ -81,50 +81,58 @@ fun TimeSetterScreen(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(80.dp)
+                .height(60.dp)
                 .background(orange)
         )
 
         // Timer top-left black box
-        Box(
-            modifier = Modifier
-                .padding(16.dp)
-                .background(Color.Black, shape = RoundedCornerShape(8.dp))
-                .padding(horizontal = 16.dp, vertical = 8.dp)
-                .align(Alignment.TopStart)
-        ) {
-            Text(
-                text = timerText,
-                color = Color.White,
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Bold
-            )
-        }
+
 
         // Main content card
         Card(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(24.dp)
-                .align(Alignment.Center),
+                .fillMaxWidth().height(400.dp)
+                .padding(20.dp, top = 70.dp, end = 20.dp)
+                .align(Alignment.TopCenter),
             shape = RoundedCornerShape(10.dp),
             elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
         ) {
             Column(
                 modifier = Modifier
-                    .fillMaxWidth()
+                    .fillMaxWidth().wrapContentHeight()
                     .background(Color(0xFFF5F5F5))
                     .padding(16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                // Title
-                Text(
-                    text = "FLAGS CHALLENGE",
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = orange,
-                    modifier = Modifier.padding(bottom = 16.dp)
-                )
+                Row ( modifier = Modifier.weight(1f)
+                    .fillMaxWidth().height(100.dp).align(Alignment.CenterHorizontally)
+                    .background(Color(0xFFF5F5F5))){
+                    Box(
+                        modifier = Modifier
+                            .padding(16.dp)
+                            .background(Color.Black, shape = RoundedCornerShape(8.dp))
+                            .padding(horizontal = 16.dp, vertical = 8.dp)
+
+                    ) {
+                        Text(
+                            text = timerText,
+                            color = Color.White,
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.Bold)
+
+                    }
+
+
+                    // Title
+                    Text(
+                        text = "FLAGS CHALLENGE",
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = orange,
+                        modifier = Modifier.padding(bottom = 16.dp).weight(.8f)
+                    )
+                }
+              
 
                 // Challenge + Schedule row
                 Row(
@@ -138,12 +146,12 @@ fun TimeSetterScreen(
                     )
                     Box(
                         modifier = Modifier
-                            .background(Color.Black)
+                            .background(Color.White)
                             .padding(horizontal = 8.dp, vertical = 4.dp)
                     ) {
                         Text(
                             text = "SCHEDULE",
-                            color = Color.White,
+                            color = Color.Black,
                             fontWeight = FontWeight.Bold
                         )
                     }
@@ -188,7 +196,6 @@ fun TimeSetterScreen(
                 }
 
                 Spacer(modifier = Modifier.height(12.dp))
-                Text("Tip: set all 0 to begin prestart immediately.", fontSize = 13.sp)
             }
         }
     }
@@ -224,7 +231,9 @@ private fun TimeBox(label: String, value: String, onValueChange: (String) -> Uni
 @Composable
 fun ScheduledScreen(scheduledMillis: Long) {
     val sdf = SimpleDateFormat("dd MMM yyyy HH:mm:ss", Locale.getDefault())
-    Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
+    Column(modifier = Modifier
+        .fillMaxSize()
+        .padding(16.dp)) {
         Text("FLAGS CHALLENGE", style = MaterialTheme.typography.bodyMedium)
         Spacer(Modifier.height(12.dp))
         Text("Scheduled for: ${sdf.format(Date(scheduledMillis))}")
@@ -233,7 +242,9 @@ fun ScheduledScreen(scheduledMillis: Long) {
 
 @Composable
 fun PreStartScreen(remainingSec: Int) {
-    Column(modifier = Modifier.fillMaxSize().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(modifier = Modifier
+        .fillMaxSize()
+        .padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Text("FLAGS CHALLENGE", style = MaterialTheme.typography.bodyMedium)
         Spacer(Modifier.height(40.dp))
         Text("CHALLENGE WILL START IN %02d : %02d".format(remainingSec / 60, remainingSec % 60), style = MaterialTheme.typography.bodySmall)
@@ -242,7 +253,9 @@ fun PreStartScreen(remainingSec: Int) {
 
 @Composable
 fun IntervalScreen(nextIndex: Int, remainingSec: Int) {
-    Column(modifier = Modifier.fillMaxSize().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(modifier = Modifier
+        .fillMaxSize()
+        .padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
 //        Text("Next question (#${nextIndex + 1}) in $remainingSec seconds", style = MaterialTheme.typography.bodyMedium)
     }
 }
@@ -250,14 +263,29 @@ fun IntervalScreen(nextIndex: Int, remainingSec: Int) {
 @Composable
 fun QuestionScreen(q: QuestionJson?, index: Int, remainingSec: Int, vm: GameViewModel) {
     val ctx = LocalContext.current
-    Column(modifier = Modifier.fillMaxSize().padding(12.dp)) {
-        Text("Question ${index + 1}", style = MaterialTheme.typography.titleMedium)
-        Spacer(Modifier.height(12.dp))
+    val orange = Color(0xFFE86C3A)
+    Column(modifier = Modifier
+        .fillMaxSize()){
+
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(60.dp)
+            .background(orange))
+
+    Column(modifier = Modifier
+        .fillMaxSize()
+        .padding(12.dp)) {
+        Row (modifier = Modifier.wrapContentSize()){
+        Text(" ${index + 1}", style = MaterialTheme.typography.titleMedium)
+        Spacer(Modifier.height(12.dp).padding(end = 10.dp))
         Text("Guess the country by the flag", style = MaterialTheme.typography.bodyMedium)
         Spacer(Modifier.height(12.dp))
-
+            }
+        Spacer(Modifier.height(12.dp))
         // Flag image
-        Log.v("hfjhfj", "vjbgg" + q?.countries)
+
         val code = q?.country_code?.lowercase(Locale.getDefault()) ?: ""
         val resId = remember(code) {
             val name = "flag_$code"
@@ -270,7 +298,7 @@ fun QuestionScreen(q: QuestionJson?, index: Int, remainingSec: Int, vm: GameView
                 .padding(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Image takes 1/4
+
             Image(
                 painter = painterResource(resId),
                 contentDescription = null,
@@ -283,16 +311,15 @@ fun QuestionScreen(q: QuestionJson?, index: Int, remainingSec: Int, vm: GameView
 
             Spacer(modifier = Modifier.width(8.dp))
 
-            // Text grid takes 3/4
             Column(modifier = Modifier.weight(3f)) {
                 val countries = q?.countries ?: emptyList()
-                // First row of 2 columns
+
                 Row {
                     if (countries.size > 0) Text(countries[0].name, modifier = Modifier.weight(1f))
                     if (countries.size > 1) Text(countries[1].name, modifier = Modifier.weight(1f))
                 }
                 Spacer(modifier = Modifier.height(4.dp))
-                // Second row of 2 columns
+
                 Row {
                     if (countries.size > 2) Text(countries[2].name, modifier = Modifier.weight(1f))
                     if (countries.size > 3) Text(countries[3].name, modifier = Modifier.weight(1f))
@@ -305,15 +332,91 @@ fun QuestionScreen(q: QuestionJson?, index: Int, remainingSec: Int, vm: GameView
 
     }
 }
+}
 
 
 @Composable
 fun GameOverScreen(score: Int, total: Int, onRestart: () -> Unit) {
-    Column(modifier = Modifier.fillMaxSize().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Text("GAME OVER", style = MaterialTheme.typography.bodyMedium)
-        Spacer(Modifier.height(12.dp))
-        Text("SCORE : $score/$total", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
-        Spacer(Modifier.height(20.dp))
-        Button(onClick = onRestart) { Text("Restart") }
-    }
+    val orange = Color(0xFFE86C3A)
+    var currentTextIndex by remember { mutableStateOf(0) }
+    Column(modifier = Modifier
+        .fillMaxWidth().height(300.dp)
+        .padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(60.dp)
+                .background(orange))
+
+        Column(
+            modifier = Modifier
+                .fillMaxWidth().wrapContentHeight()
+                .background(Color(0xFFF5F5F5))
+                .padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Row(
+                modifier = Modifier.weight(1f)
+                    .fillMaxWidth().height(100.dp)
+                    .background(Color(0xFFF5F5F5))
+            ) {
+                Box(
+                    modifier = Modifier
+                        .padding(16.dp)
+                        .background(Color.Black, shape = RoundedCornerShape(8.dp))
+                        .padding(horizontal = 16.dp, vertical = 8.dp)
+
+                ) {
+                    Text(
+                        text = "00:00",
+                        color = Color.White,
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+
+                }
+
+
+                // Title
+                Text(
+                    text = "FLAGS CHALLENGE",
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = orange,
+                    modifier = Modifier.padding(bottom = 16.dp).weight(.8f)
+                )
+            }
+
+            Spacer(Modifier.height(20.dp))
+
+            val messages = listOf(
+                "GAME OVER",
+                "SCORE : $score/$total"
+            )
+
+            LaunchedEffect(Unit) {
+                kotlinx.coroutines.delay(500) // First 10 seconds
+                currentTextIndex = 1
+
+                kotlinx.coroutines.delay(500) // Second 10 seconds
+                onRestart() // Call your function after that
+            }
+
+            // Display text only while within range
+            if (currentTextIndex < messages.size) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .wrapContentSize(Alignment.Center)
+                ) {
+                    Text(
+                        text = messages[currentTextIndex],
+                        style = MaterialTheme.typography.headlineMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+
+        }}
 }
