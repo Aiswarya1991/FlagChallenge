@@ -59,11 +59,8 @@ fun MainNavHost(vm: GameViewModel = viewModel()) {
         }
     }
 }
-
-
 @Composable
-fun TimeSetterScreen(
-    timerText: String = "00:10",
+fun TimeSetterScreen(   timerText: String = "00:10",
     onSave: (Long) -> Unit
 ) {
     var hoursStr by remember { mutableStateOf("0") }
@@ -71,13 +68,11 @@ fun TimeSetterScreen(
     var secondsStr by remember { mutableStateOf("0") }
     val orange = Color(0xFFE86C3A)
 
-
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(Color.White)
     ) {
-        // Header orange bar
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -132,9 +127,8 @@ fun TimeSetterScreen(
                         modifier = Modifier.padding(bottom = 16.dp).weight(.8f)
                     )
                 }
-              
 
-                // Challenge + Schedule row
+                Spacer(modifier = Modifier.height(4.dp))
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.Center
@@ -158,8 +152,7 @@ fun TimeSetterScreen(
                 }
 
                 Spacer(modifier = Modifier.height(20.dp))
-
-                // Row for hour, minute, second boxes
+                // Input fields
                 Row(
                     horizontalArrangement = Arrangement.Center,
                     verticalAlignment = Alignment.CenterVertically
@@ -179,27 +172,40 @@ fun TimeSetterScreen(
 
                 Spacer(modifier = Modifier.height(24.dp))
 
-                // Save button
                 Button(
                     onClick = {
                         val hours = hoursStr.toIntOrNull() ?: 0
                         val mins = minutesStr.toIntOrNull() ?: 0
                         val secs = secondsStr.toIntOrNull() ?: 0
-                        val totalMillis = (hours * 3600 + mins * 60 + secs) * 1000L
-                        val epoch = System.currentTimeMillis() + totalMillis
-                        onSave(epoch)
+
+                        val now = java.util.Calendar.getInstance()
+                        val target = java.util.Calendar.getInstance().apply {
+                            set(java.util.Calendar.HOUR_OF_DAY, hours)
+                            set(java.util.Calendar.MINUTE, mins)
+                            set(java.util.Calendar.SECOND, secs)
+                            set(java.util.Calendar.MILLISECOND, 0)
+                        }
+
+                        // If the entered time already passed today, set it for tomorrow
+                        if (target.before(now)) {
+                            target.add(java.util.Calendar.DAY_OF_YEAR, 1)
+                        }
+
+                        val targetEpoch = target.timeInMillis
+                        onSave(targetEpoch)
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = orange),
                     shape = RoundedCornerShape(6.dp)
                 ) {
                     Text(text = "Save", color = Color.White, fontSize = 16.sp)
                 }
-
-                Spacer(modifier = Modifier.height(12.dp))
             }
         }
     }
 }
+
+
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -231,25 +237,177 @@ private fun TimeBox(label: String, value: String, onValueChange: (String) -> Uni
 @Composable
 fun ScheduledScreen(scheduledMillis: Long) {
     val sdf = SimpleDateFormat("dd MMM yyyy HH:mm:ss", Locale.getDefault())
-    Column(modifier = Modifier
-        .fillMaxSize()
-        .padding(16.dp)) {
-        Text("FLAGS CHALLENGE", style = MaterialTheme.typography.bodyMedium)
-        Spacer(Modifier.height(12.dp))
-        Text("Scheduled for: ${sdf.format(Date(scheduledMillis))}")
-    }
+
+
+    val orange = Color(0xFFE86C3A)
+    Column (
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.White)
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(60.dp)
+                .background(orange)
+        )
+        Card(
+            modifier = Modifier
+                .fillMaxWidth().height(300.dp)
+                .padding(20.dp, top = 70.dp, end = 20.dp)
+            ,
+            shape = RoundedCornerShape(10.dp),
+            elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth().wrapContentHeight()
+                    .background(Color(0xFFF5F5F5))
+                    .padding(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Row(
+                    modifier = Modifier.weight(1f)
+                        .fillMaxWidth().height(100.dp).align(Alignment.CenterHorizontally)
+                        .background(Color(0xFFF5F5F5))
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .padding(16.dp)
+                            .background(Color.Black, shape = RoundedCornerShape(8.dp))
+                            .padding(horizontal = 16.dp, vertical = 8.dp)
+
+                    ) {
+                        Text(
+                            text = "20:00", style = MaterialTheme.typography.bodySmall,
+                            color = Color.White,
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+
+                    }
+
+
+                    // Title
+                    Text(
+                        text = "FLAGS CHALLENGE",
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = orange,
+                        modifier = Modifier.padding(bottom = 16.dp).weight(.8f)
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(4.dp))
+
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text("FLAGS CHALLENGE", style = MaterialTheme.typography.bodyMedium)
+                    Spacer(Modifier.height(40.dp))
+
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(16.dp)
+                    ) {
+                        Text("FLAGS CHALLENGE", style = MaterialTheme.typography.bodyMedium)
+                        Spacer(Modifier.height(12.dp))
+                        Text("Scheduled for: ${sdf.format(Date(scheduledMillis))}")
+                    }
+                }
+            }
+        }}
+
 }
 
 @Composable
 fun PreStartScreen(remainingSec: Int) {
-    Column(modifier = Modifier
-        .fillMaxSize()
-        .padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Text("FLAGS CHALLENGE", style = MaterialTheme.typography.bodyMedium)
-        Spacer(Modifier.height(40.dp))
-        Text("CHALLENGE WILL START IN %02d : %02d".format(remainingSec / 60, remainingSec % 60), style = MaterialTheme.typography.bodySmall)
-    }
+    val orange = Color(0xFFE86C3A)
+    Column (
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.White)
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(60.dp)
+                .background(orange)
+        )
+        Card(
+            modifier = Modifier
+                .fillMaxWidth().height(300.dp)
+                .padding(20.dp, top = 70.dp, end = 20.dp)
+                ,
+            shape = RoundedCornerShape(10.dp),
+            elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth().wrapContentHeight()
+                    .background(Color(0xFFF5F5F5))
+                    .padding(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Row(
+                    modifier = Modifier.weight(1f)
+                        .fillMaxWidth().height(100.dp).align(Alignment.CenterHorizontally)
+                        .background(Color(0xFFF5F5F5))
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .padding(16.dp)
+                            .background(Color.Black, shape = RoundedCornerShape(8.dp))
+                            .padding(horizontal = 16.dp, vertical = 8.dp)
+
+                    ) {
+                        Text(
+                            text = "%02d : %02d".format(
+                                remainingSec / 60,
+                                remainingSec % 60
+                            ), style = MaterialTheme.typography.bodySmall,
+                            color = Color.White,
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+
+                    }
+
+
+                    // Title
+                    Text(
+                        text = "FLAGS CHALLENGE",
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = orange,
+                        modifier = Modifier.padding(bottom = 16.dp).weight(.8f)
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(4.dp))
+
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text("FLAGS CHALLENGE", style = MaterialTheme.typography.bodyMedium)
+                    Spacer(Modifier.height(40.dp))
+                    Text(
+                        "CHALLENGE WILL START IN %02d : %02d".format(
+                            remainingSec / 60,
+                            remainingSec % 60
+                        ), style = MaterialTheme.typography.bodySmall
+                    )
+                }
+            }
+        }
+            }
 }
+
 
 @Composable
 fun IntervalScreen(nextIndex: Int, remainingSec: Int) {
